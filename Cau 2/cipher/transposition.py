@@ -1,0 +1,30 @@
+import math
+
+
+class TranspositionCipher:
+    def encrypt(self, text, key):
+        encrypted_text = ''
+        for col in range(key):
+            pointer = col
+            while pointer < len(text):
+                encrypted_text += text[pointer]
+                pointer += key
+        return encrypted_text
+
+    def decrypt(self, text, key):
+        num_cols = key
+        num_rows = math.ceil(len(text) / num_cols)
+        num_shaded_cells = (num_cols * num_rows) - len(text)
+
+        grid = [''] * len(text)
+
+        col = 0
+        row = 0
+        for symbol in text:
+            grid[row * num_cols + col] = symbol
+            row += 1
+            if (row == num_rows) or (row == num_rows - 1 and col >= num_cols - num_shaded_cells):
+                row = 0
+                col += 1
+
+        return ''.join(grid)
